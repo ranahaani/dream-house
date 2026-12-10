@@ -11,3 +11,5 @@ __pycache__/
 *.pyc
 .DS_Store
 .env
+engine/timeline.json
+engine/tour_path.json

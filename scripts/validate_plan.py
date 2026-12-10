@@ -100,7 +100,7 @@ def check(plan):
             room_d = (r["x1"] - r["x0"]) if depth_x < depth_y else (r["y1"] - r["y0"])
             if room_d - min(depth_x, depth_y) < 0.9:
                 warns.append(f"wardrobe in {host} leaves less than 0.9 m in front of it")
-    if "kitchen" in plan:
+    if "kitchen" in plan and "top" in plan["kitchen"]:
         K = plan["kitchen"]
         kn = next((n for n, t in types.items() if "kitchen" in t.lower()), None)
         if kn:

@@ -89,11 +89,18 @@ ceilings, coves with LED lines, carved wooden headboards, a marble dressing room
 are all planned to open, kitchens with an island, a dog-leg stair, gate, ramp, street, porch, lawn, planter beds,
 a garden washroom. `references/spec.md` lists their spec switches.
 
-## Stage 4: the film (in progress)
+## Stage 4: the film
 
-The walkthrough film (the plan builds itself, the camera lands at the gate, the gate opens, it walks every room) is
-being generalised from the reference house and is not in this version yet; see the README's roadmap. For now, deliver
-the stills and the dollhouse view, and tell the user the film is coming.
+```
+blender -b --factory-startup -P engine/film.py -- --plan work/plan.json --out work/film --res 1280x720 --samples 16 --tour_rooms 3 --blend --no-render
+```
+
+The film opens on the user's sketch, builds the house on it part by part, orbits, dives to the street, opens the gate
+and walks the tour planned from the plan (entrance first, then room to room through shared doorways). Render a few
+frames first to check them (`--from 12 --to 12.1`). A full film takes hours: measure seconds per frame on a few
+frames, tell the user the estimate, and render only when they say go. `--step 2` halves the time for parts that will
+be shown sped up; `--no-blur` cuts the cost of scenes full of moving parts. Frames on disk are skipped, so a stopped
+render resumes.
 
 ## Things that cost a day each to learn
 

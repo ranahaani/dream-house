@@ -6,7 +6,18 @@ A Claude skill. It asks a few questions (what you are building, where, which sty
 your sketch into exact numbers and checks its own reading, lays rooms out itself when there is no sketch, furnishes
 every room so every door still opens, and renders every room headless in Blender.
 
-<p align="center"><img src="docs/demo.gif" width="560" alt="A room list becomes a checked plan, then a furnished 3D house"></p>
+<p align="center"><img src="docs/demo.webp" width="960" alt="Claude Code gets a sketch, the house builds itself on it part by part, then a house tour"></p>
+
+<p align="center"><b><a href="https://youtu.be/N1X5FrJLyB8">Watch the full demo on YouTube (39 s)</a></b></p>
+
+## From a sketch
+
+<p align="center"><img src="docs/sketch_to_house.jpg" width="900" alt="The sketch, the house built from it, its living room, and the view from inside"></p>
+
+One sketch in (an 8.70 x 8.40 m, two-bedroom plan with a column grid), one request: *"Make this sketch a 3D house."* The
+skill read 9 rooms and 18 doors and windows from the labels, drew its reading back over the sketch (every wall it
+drew lands on a wall in the drawing), built and furnished it in Blender and filmed it building itself. This is a first
+version: some framing and furniture choices still need a human eye, and contributions are very welcome.
 
 ## What you get
 

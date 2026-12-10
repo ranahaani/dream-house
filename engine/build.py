@@ -1170,47 +1170,70 @@ if "kitchen" in PLAN:
             box("handle_rail", x1, x1 + 0.012, y0, y1, 0.78, 0.8, M["brass"], bevel=0.002)
 
 
-    tx0, tx1, ty0, ty1 = K["top"]
-    fx0, fx1 = K["fridge"]
-    base_run(tx0, fx0, ty0, ty1, "+y")
-    lx0, lx1, ly0, ly1 = K["left"]
-    base_run(lx0, lx1, ly0, ly1, "+x")
-    if K.get("splash", True):
-        box("splashback", tx0, fx0, ty0, ty0 + 0.015, 0.9, 1.5, M["kitchen_tile"], bevel=0.0)
-    box("fridge", fx0 + 0.02, fx1, ty0, ty1 + 0.1, 0.0, 2.0, M["steel"], bevel=0.012, seg=3)
-    box("fridge_split", fx0 + 0.02, fx1, ty1 + 0.1, ty1 + 0.103, 1.2, 1.205, M["black"], bevel=0.0)
-    for zz in ((0.35, 1.1), (1.3, 1.9)):
-        box("fridge_handle", fx0 + 0.08, fx0 + 0.1, ty1 + 0.1, ty1 + 0.13, *zz, M["black"], bevel=0.004)
-    box("tall_unit", fx0 + 0.02, fx1, ty0, ty1 + 0.1, 2.0, H - 0.05, M["gloss_cream"], bevel=0.004)
-    hx = K["hob"]
-    box("hob", hx - 0.38, hx + 0.38, ty0 + 0.06, ty0 + 0.56, 0.9, 0.906, M["hob"], bevel=0.002)
-    for dx_ in (-0.2, 0.2):
-        for dy_ in (0.18, 0.42):
-            cyl("burner", hx + dx_, ty0 + dy_, 0.07, 0.906, 0.93, M["black"], bevel=0.004)
-    box("oven", hx - 0.3, hx + 0.3, ty1, ty1 + 0.006, 0.2, 0.76, M["tv"], bevel=0.002)
-    box("oven_handle", hx - 0.25, hx + 0.25, ty1 + 0.006, ty1 + 0.03, 0.7, 0.72, M["steel"], bevel=0.004)
-    box("hood", hx - 0.45, hx + 0.45, ty0, ty0 + 0.5, 1.62, 1.72, M["steel"], bevel=0.006)
-    box("hood_glass", hx - 0.45, hx + 0.45, ty0 + 0.25, ty0 + 0.52, 1.72, 1.74, M["tv"], bevel=0.003)
-    box("chimney", hx - 0.16, hx + 0.16, ty0, ty0 + 0.3, 1.72, H, M["steel"], bevel=0.004)
-    for ux0, ux1 in K["uppers"]:
-        box("wall_units", ux0, ux1, ty0, ty0 + 0.35, 1.5, 2.3, M["gloss_cream"], bevel=0.004)
-        box("upper_led", ux0, ux1, ty0 + 0.25, ty0 + 0.3, 1.49, 1.5, M["led"], bevel=0.0)
-        n = max(1, round((ux1 - ux0) / 0.45))
-        for k in range(1, n):
-            a = ux0 + (ux1 - ux0) * k / n
-            box("upper_seam", a - 0.002, a + 0.002, ty0 + 0.35, ty0 + 0.353, 1.52, 2.28, M["black"], bevel=0.0)
-    mx_ = K["micro"]
-    box("microwave", mx_ - 0.26, mx_ + 0.26, ty0 + 0.05, ty0 + 0.44, 0.9, 1.21, M["black"], bevel=0.01)
-    box("microwave_door", mx_ - 0.24, mx_ + 0.1, ty0 + 0.44, ty0 + 0.445, 0.94, 1.17, M["tv"], bevel=0.0)
-    sy = K["sink_y"]
-    box("sink", lx0 + 0.1, lx1 - 0.08, sy - 0.4, sy + 0.4, 0.86, 0.905, M["steel"], bevel=0.01)
-    box("sink_bowl", lx0 + 0.13, lx1 - 0.11, sy - 0.37, sy + 0.37, 0.72, 0.906, M["black"], bevel=0.0)
-    cyl("tap", lx0 + 0.07, sy, 0.018, 0.9, 1.25, M["steel"])
-    box("tap_spout", lx0 + 0.07, lx0 + 0.3, sy - 0.012, sy + 0.012, 1.22, 1.245, M["steel"], bevel=0.005)
-    ix0, ix1, iy0, iy1 = K["island"]
-    box("island", ix0, ix1, iy0, iy1, 0.0, 0.88, M["dark_walnut"], bevel=0.006)
-    box("island_top", ix0 - 0.04, ix1 + 0.04, iy0 - 0.04, iy1 + 0.22, 0.88, 0.92, M["granite"], bevel=0.005)
-    place("ceramic_vase_01", (ix0 + ix1) / 2, (iy0 + iy1) / 2, z=0.92, height=0.26)
+    if "galley" in K:  # one run of units along a side wall: sink, hob under a hood, a tall fridge at the end
+        gx0, ga, gb = K["galley"]["x0"], K["galley"]["y0"], K["galley"]["y1"]
+        gx1 = gx0 + 0.6
+        base_run(gx0, gx1, ga, gb - 0.72, "+x")
+        box("splashback", gx0, gx0 + 0.015, ga, gb - 0.72, 0.9, 1.5, M["kitchen_tile"], bevel=0.0)
+        box("fridge", gx0, gx1 + 0.05, gb - 0.7, gb, 0.0, 2.0, M["steel"], bevel=0.012, seg=3)
+        box("tall_unit", gx0, gx1 + 0.05, gb - 0.7, gb, 2.0, H - 0.05, M["gloss_cream"], bevel=0.004)
+        hy = ga + 0.55
+        box("hob", gx0 + 0.06, gx0 + 0.56, hy - 0.38, hy + 0.38, 0.9, 0.906, M["hob"], bevel=0.002)
+        for dx_ in (0.18, 0.42):
+            for dy_ in (-0.2, 0.2):
+                cyl("burner", gx0 + dx_, hy + dy_, 0.07, 0.906, 0.93, M["black"], bevel=0.004)
+        box("hood", gx0, gx0 + 0.5, hy - 0.45, hy + 0.45, 1.62, 1.72, M["steel"], bevel=0.006)
+        box("chimney", gx0, gx0 + 0.3, hy - 0.16, hy + 0.16, 1.72, H, M["steel"], bevel=0.004)
+        sy = (hy + 0.5 + gb - 0.72) / 2
+        box("sink", gx0 + 0.1, gx1 - 0.08, sy - 0.35, sy + 0.35, 0.86, 0.905, M["steel"], bevel=0.01)
+        box("sink_bowl", gx0 + 0.13, gx1 - 0.11, sy - 0.32, sy + 0.32, 0.72, 0.906, M["black"], bevel=0.0)
+        cyl("tap", gx0 + 0.07, sy, 0.018, 0.9, 1.25, M["steel"])
+        for ua, ub in ((ga + 1.05, gb - 0.75),):
+            if ub - ua > 0.4:
+                box("wall_units", gx0, gx0 + 0.35, ua, ub, 1.5, 2.3, M["gloss_cream"], bevel=0.004)
+                box("upper_led", gx0 + 0.25, gx0 + 0.3, ua, ub, 1.49, 1.5, M["led"], bevel=0.0)
+    else:
+        tx0, tx1, ty0, ty1 = K["top"]
+        fx0, fx1 = K["fridge"]
+        base_run(tx0, fx0, ty0, ty1, "+y")
+        lx0, lx1, ly0, ly1 = K["left"]
+        base_run(lx0, lx1, ly0, ly1, "+x")
+        if K.get("splash", True):
+            box("splashback", tx0, fx0, ty0, ty0 + 0.015, 0.9, 1.5, M["kitchen_tile"], bevel=0.0)
+        box("fridge", fx0 + 0.02, fx1, ty0, ty1 + 0.1, 0.0, 2.0, M["steel"], bevel=0.012, seg=3)
+        box("fridge_split", fx0 + 0.02, fx1, ty1 + 0.1, ty1 + 0.103, 1.2, 1.205, M["black"], bevel=0.0)
+        for zz in ((0.35, 1.1), (1.3, 1.9)):
+            box("fridge_handle", fx0 + 0.08, fx0 + 0.1, ty1 + 0.1, ty1 + 0.13, *zz, M["black"], bevel=0.004)
+        box("tall_unit", fx0 + 0.02, fx1, ty0, ty1 + 0.1, 2.0, H - 0.05, M["gloss_cream"], bevel=0.004)
+        hx = K["hob"]
+        box("hob", hx - 0.38, hx + 0.38, ty0 + 0.06, ty0 + 0.56, 0.9, 0.906, M["hob"], bevel=0.002)
+        for dx_ in (-0.2, 0.2):
+            for dy_ in (0.18, 0.42):
+                cyl("burner", hx + dx_, ty0 + dy_, 0.07, 0.906, 0.93, M["black"], bevel=0.004)
+        box("oven", hx - 0.3, hx + 0.3, ty1, ty1 + 0.006, 0.2, 0.76, M["tv"], bevel=0.002)
+        box("oven_handle", hx - 0.25, hx + 0.25, ty1 + 0.006, ty1 + 0.03, 0.7, 0.72, M["steel"], bevel=0.004)
+        box("hood", hx - 0.45, hx + 0.45, ty0, ty0 + 0.5, 1.62, 1.72, M["steel"], bevel=0.006)
+        box("hood_glass", hx - 0.45, hx + 0.45, ty0 + 0.25, ty0 + 0.52, 1.72, 1.74, M["tv"], bevel=0.003)
+        box("chimney", hx - 0.16, hx + 0.16, ty0, ty0 + 0.3, 1.72, H, M["steel"], bevel=0.004)
+        for ux0, ux1 in K["uppers"]:
+            box("wall_units", ux0, ux1, ty0, ty0 + 0.35, 1.5, 2.3, M["gloss_cream"], bevel=0.004)
+            box("upper_led", ux0, ux1, ty0 + 0.25, ty0 + 0.3, 1.49, 1.5, M["led"], bevel=0.0)
+            n = max(1, round((ux1 - ux0) / 0.45))
+            for k in range(1, n):
+                a = ux0 + (ux1 - ux0) * k / n
+                box("upper_seam", a - 0.002, a + 0.002, ty0 + 0.35, ty0 + 0.353, 1.52, 2.28, M["black"], bevel=0.0)
+        mx_ = K["micro"]
+        box("microwave", mx_ - 0.26, mx_ + 0.26, ty0 + 0.05, ty0 + 0.44, 0.9, 1.21, M["black"], bevel=0.01)
+        box("microwave_door", mx_ - 0.24, mx_ + 0.1, ty0 + 0.44, ty0 + 0.445, 0.94, 1.17, M["tv"], bevel=0.0)
+        sy = K["sink_y"]
+        box("sink", lx0 + 0.1, lx1 - 0.08, sy - 0.4, sy + 0.4, 0.86, 0.905, M["steel"], bevel=0.01)
+        box("sink_bowl", lx0 + 0.13, lx1 - 0.11, sy - 0.37, sy + 0.37, 0.72, 0.906, M["black"], bevel=0.0)
+        cyl("tap", lx0 + 0.07, sy, 0.018, 0.9, 1.25, M["steel"])
+        box("tap_spout", lx0 + 0.07, lx0 + 0.3, sy - 0.012, sy + 0.012, 1.22, 1.245, M["steel"], bevel=0.005)
+        ix0, ix1, iy0, iy1 = K["island"]
+        box("island", ix0, ix1, iy0, iy1, 0.0, 0.88, M["dark_walnut"], bevel=0.006)
+        box("island_top", ix0 - 0.04, ix1 + 0.04, iy0 - 0.04, iy1 + 0.22, 0.88, 0.92, M["granite"], bevel=0.005)
+        place("ceramic_vase_01", (ix0 + ix1) / 2, (iy0 + iy1) / 2, z=0.92, height=0.26)
 
 # the stair to the roof: up the inner flight to the left, a landing, back along the outer flight under the open well
 if "stair" in PLAN:
@@ -2067,7 +2090,7 @@ if FILM:
     inp(pb, "Roughness", 0.8)
     ptc = PN.new("ShaderNodeTexCoord")
     pim = PN.new("ShaderNodeTexImage")
-    PLAN_IMG = os.environ.get("BLUEPRINT_PLAN", os.path.join(HERE, IMG["file"]))
+    PLAN_IMG = os.environ.get("BLUEPRINT_PLAN", os.path.join(os.path.dirname(PLAN_PATH), IMG["file"]))
     pim.image = bpy.data.images.load(PLAN_IMG) if os.path.exists(PLAN_IMG) else bpy.data.images.new("plan_blank", 8, 8)
     pim.extension = "CLIP"
     pim.interpolation = "Cubic"

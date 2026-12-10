@@ -267,7 +267,10 @@ def build(spec):
                 furniture.append({"type": "panel_wall", "at": [0, 0], "room": r["name"], "wall": acc["wall"], "color": acc["color"], "dado": [0.95, 1.0],
                                   "rows": [{"z": [1.08, 2.62], "inset": 0.15, "cols": cols}, {"z": [0.16, 0.88], "inset": 0.15, "cols": cols}]})
         if "kitchen" in t:
-            kitchen = r.get("kitchen") or kitchen_of(r["rect"])
+            if r.get("kitchen") == "galley":  # one run along the left wall, for narrow kitchens with doors at the ends
+                kitchen = {"galley": {"x0": x0, "y0": y0 + 0.05, "y1": round(y1 - 1.0, 3)}}
+            else:
+                kitchen = r.get("kitchen") or kitchen_of(r["rect"])
         if "stair" in t:
             stair = stair_of(r["rect"])
         if r.get("furniture"):
@@ -287,7 +290,15 @@ def build(spec):
         plan["stair"] = stair
     plan["site"] = spec["site"] if spec.get("site", {}).get("plot") else default_site(plan["house"], ops, spec.get("site", {}))
     if spec.get("sketch"):
-        plan["image"] = spec["sketch"]
+        sk = dict(spec["sketch"])
+        if "w" not in sk:
+            try:
+                from PIL import Image
+                base = os.path.dirname(os.path.abspath(spec.get("_path", ".")))
+                sk["w"], sk["h"] = Image.open(os.path.join(base, sk["file"])).size
+            except OSError:
+                pass
+        plan["image"] = sk
     return plan, {"walls": walls, "floor": [{"x0": 0, "y0": 0, "x1": round(HW, 3), "y1": round(HD, 3)}]}
 
 
@@ -297,6 +308,7 @@ def main():
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
     spec = json.load(open(a.spec))
+    spec["_path"] = a.spec
     out = a.out or os.path.dirname(os.path.abspath(a.spec))
     os.makedirs(out, exist_ok=True)
     plan, walls = build(spec)
