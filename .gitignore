@@ -1,0 +1,13 @@
+# private inputs and build output never leave the machine
+samples/private/
+work/
+out/
+samples/*/out/
+*.blend
+*.blend1
+engine/tex/
+engine/fonts/
+__pycache__/
+*.pyc
+.DS_Store
+.env

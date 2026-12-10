@@ -1,0 +1,15 @@
+{"name": "Three-bedroom family home (room list, no sketch)", "units": "m", "height": 3.05,
+ "style": {"region": "south_asia", "sofa_fabric": "velvet_taupe", "chandelier": true},
+ "rooms": [
+  {"name": "master", "type": "master bedroom", "w": 4.2, "d": 4.5, "ceiling": "tray_diamond", "accent": {"wall": "y0", "color": "#a9b8ba", "panels": "full"}},
+  {"name": "bath1", "type": "bath", "w": 2.2, "d": 1.8},
+  {"name": "dress1", "type": "dressing", "w": 1.8, "d": 1.8},
+  {"name": "bed2", "type": "bedroom", "w": 3.6, "d": 4.2},
+  {"name": "bath2", "type": "bath", "w": 2.0, "d": 1.6},
+  {"name": "bed3", "type": "kids bedroom", "w": 3.3, "d": 3.6},
+  {"name": "drawing", "type": "drawing", "w": 4.5, "d": 5.0, "accent": {"wall": "x0", "color": "#8fa077", "panels": "full"}},
+  {"name": "living", "type": "living", "w": 5.0, "d": 5.0},
+  {"name": "dining", "type": "dining", "w": 3.8, "d": 4.0},
+  {"name": "kitchen", "type": "kitchen", "w": 3.6, "d": 3.8},
+  {"name": "store", "type": "store", "w": 1.6, "d": 1.5}
+ ]}
