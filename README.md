@@ -8,7 +8,7 @@ every room so every door still opens, and renders every room headless in Blender
 
 <p align="center"><img src="docs/demo.webp" width="960" alt="Claude Code gets a sketch, the house builds itself on it part by part, then a house tour"></p>
 
-<p align="center"><b><a href="https://youtu.be/N1X5FrJLyB8">Watch the full demo on YouTube (39 s)</a></b></p>
+<p align="center"><b><a href="https://youtu.be/HIVZBWWqB78">Watch the full demo on YouTube (39 s)</a></b></p>
 
 ## From a sketch
 
